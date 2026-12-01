@@ -6,7 +6,6 @@ from streamlit_image_coordinates import streamlit_image_coordinates
 
 st.set_page_config(page_title="Color Detector", page_icon="🎨")
 
-# (name, BGR colour) - OpenCV uses BGR order
 COLORS = [
     ("RED", (0, 0, 255)),
     ("GREEN", (0, 255, 0)),
@@ -51,13 +50,11 @@ img = build_image()
 st.title("🎨 Color Detector")
 st.write("Click on any block in the image to detect its colour.")
 
-# OpenCV images are BGR, so convert to RGB for display in the browser
 click = streamlit_image_coordinates(
     Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB)), key="color_image"
 )
 
 if click:
-    # the browser may scale the image, so map the click back to original pixels
     x = min(int(click["x"] * img.shape[1] / click["width"]), img.shape[1] - 1)
     y = min(int(click["y"] * img.shape[0] / click["height"]), img.shape[0] - 1)
     b, g, r = (int(v) for v in img[y, x])
